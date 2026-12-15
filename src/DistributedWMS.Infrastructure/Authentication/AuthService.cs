@@ -35,7 +35,7 @@ public class AuthService : IAuthService
 
         // Jednakowy komunikat dla nieistniejącego użytkownika i błędnego hasła
         // uniemożliwia ustalenie, które nazwy użytkowników istnieją w systemie
-        if (user is null || _hasher.Verify(request.Password, user.PasswordHash))
+        if (user is null || !_hasher.Verify(request.Password, user.PasswordHash))
             throw new DomainException("Nieprawidłowa nazwa użytkownika lub hasło.");
 
         var token = GenerateToken(user.Id, user.UserName, user.FullName, user.Role.ToString(), user.AssignedLocationId);

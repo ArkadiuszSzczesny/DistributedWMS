@@ -150,6 +150,8 @@ public class DocumentService : IDocumentService
                 throw new DomainException(
                     $"Dokument {document.Number} ma status {document.Status} i nie może zostać zatwierdzony ponownie.");
 
+            EnsureSourceLocationAllowed(document.SourceLocationId);
+
             foreach (var line in document.Lines)
             {
                 switch (document.Type)

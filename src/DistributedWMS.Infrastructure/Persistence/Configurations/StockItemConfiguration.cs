@@ -11,7 +11,7 @@ public class StockItemConfiguration : IEntityTypeConfiguration<StockItem>
     {
         builder.ToTable("StockItems", t =>
         {
-            // Druga linia obrony nawet przy błędzie w aplikacji baza odrzuci stan ujemny.
+            // Ostatnia warstwa ochrony: baza odrzuci stan ujemny nawet przy błędzie w aplikacji.
             t.HasCheckConstraint("CK_StockItems_Quantity_NonNegative", "\"Quantity\" >= 0");
         });
 

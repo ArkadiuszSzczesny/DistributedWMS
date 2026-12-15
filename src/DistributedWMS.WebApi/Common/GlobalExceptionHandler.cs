@@ -48,7 +48,11 @@ public class GlobalExceptionHandler : IExceptionHandler
         problem.Instance = context.Request.Path;
         context.Response.StatusCode = problem.Status ?? StatusCodes.Status500InternalServerError;
 
-        await context.Response.WriteAsJsonAsync(problem, ct);
+        await context.Response.WriteAsJsonAsync(
+            problem,
+            options: null,
+            contentType: "application/problem+json",
+            cancellationToken: ct);
 
         return true;
     }

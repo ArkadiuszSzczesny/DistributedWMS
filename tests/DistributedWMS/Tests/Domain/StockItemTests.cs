@@ -6,7 +6,7 @@ using Xunit;
 namespace DistributedWMS.Tests.Domain;
 
 /// <summary>
-/// Weryfiukje reguły ochrony stanów magazynowych przed wartościami ujemnymi,
+/// Weryfikuje reguły ochrony stanów magazynowych przed wartościami ujemnymi,
 /// stanowiące podstawowy mechanizm zapewnienia poprawności ewidencji.
 /// </summary>
 public class StockItemTests
@@ -14,7 +14,7 @@ public class StockItemTests
     private static StockItem CreateStock(decimal quantity)
         => new(Guid.NewGuid(), Guid.NewGuid(), quantity);
 
-    [Fact(DisplayName = "Przychód powieksza stan o podaną ilość")]
+    [Fact(DisplayName = "Przychód powiększa stan o podaną ilość")]
     public void Increase_AddsQuantity()
     {
         var stock = CreateStock(10m);
@@ -35,7 +35,7 @@ public class StockItemTests
     }
 
     [Fact(DisplayName = "Rozchód przekraczający stan dostępny zostaje odrzucony")]
-    public void Decrease_RejectQuantityExceedingAvailableStock()
+    public void Decrease_RejectsQuantityExceedingAvailableStock()
     { 
         var stock = CreateStock(30m);
 
@@ -50,8 +50,9 @@ public class StockItemTests
     {
         var stock = CreateStock(30m);
         
-        try { stock.Decrease(50m); } catch (DomainException) { }
+        var act = () => stock.Decrease(50m);
 
+        act.Should().Throw<DomainException>();
         stock.Quantity.Should().Be(30m);
     }
 
@@ -65,7 +66,7 @@ public class StockItemTests
         stock.Quantity.Should().Be(0m);
     }
 
-    [Theory(DisplayName = "Przychód odrzuca ilość dodatnią")]
+    [Theory(DisplayName = "Przychód odrzuca ilość niedodatnią")]
     [InlineData(0)]
     [InlineData(-5)]
     public void Increase_RejectsNonPositiveQuantity(decimal quantity)

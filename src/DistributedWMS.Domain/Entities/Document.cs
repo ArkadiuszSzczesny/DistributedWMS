@@ -53,7 +53,7 @@ public class Document : EntityBase
     public Guid? SourceLocationId { get; private set; }
     public Location? SourceLocation { get; private set; }
 
-    /// <summary>Lokalizacja docelowa - przychód. Pista dla rozchodu wewnętrznego.</summary>
+    /// <summary>Lokalizacja docelowa - przychód. Pusta dla rozchodu wewnętrznego.</summary>
     public Guid? TargetLocationId { get; private set; }
     public Location? TargetLocation { get; private set; }
 
@@ -95,7 +95,7 @@ public class Document : EntityBase
 
     /// <summary>
     /// Oznacza dokument jako zaksięgowany. Wywoływane przez warstwę aplikacji
-    /// po pomyślnej aktualizacji stanów magazynowych w ramach  transakcji.
+    /// po pomyślnej aktualizacji stanów magazynowych w ramach transakcji.
     /// </summary>
     public void MarkAsPosted()
     {
@@ -139,7 +139,7 @@ public class Document : EntityBase
                 if (SourceLocationId is null)
                     throw new DomainException("Rozchód wewnętrzny wymaga lokalizacji źródłowej.");
                 if (TargetLocationId is not null)
-                    throw new DomainException("Rozchód wewnętrzny nie posiada lokaliazacji docelowej.");
+                    throw new DomainException("Rozchód wewnętrzny nie posiada lokalizacji docelowej.");
                 break;
 
             case DocumentType.Inventory:

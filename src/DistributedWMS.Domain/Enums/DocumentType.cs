@@ -10,6 +10,7 @@ public enum DocumentType
 
     /// <summary>MM - przesunięcie międzymagazynowe, np. magazyn główny na samochód serwisowy.</summary>
     StockTransfer = 2,
+
     /// <summary>RW - rozchód wewnętrzny, zużycie materiału na zleceniu serwisowym.</summary>
     InternalIssue = 3,
 

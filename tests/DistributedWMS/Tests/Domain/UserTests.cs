@@ -7,7 +7,7 @@ using Xunit;
 namespace DistributedWMS.Tests.Domain;
 
 /// <summary>
-/// Weryfikuje regułe przypisania magazynu mobilnego wyłącznie serwisantom
+/// Weryfikuje regułę przypisania magazynu mobilnego wyłącznie serwisantom.
 /// </summary>
 public class UserTests
 {
@@ -18,7 +18,7 @@ public class UserTests
         => new("MG-01", "Magazyn główny", LocationType.MainWarehouse);
 
     [Fact(DisplayName = "Serwisantowi można przypisać magazyn mobilny")]
-    public void AssigLocation_AllowsMobileWarehouseForTechnician()
+    public void AssignLocation_AllowsMobileWarehouseForTechnician()
     {
         var user = new User("serwisant1", "Marek Wiśniewski", "hash", UserRole.Technician);
         var van = MobileWarehouse();
